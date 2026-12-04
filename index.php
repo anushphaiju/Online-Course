@@ -30,7 +30,6 @@
       <div class="cards">
         
         <?php
-        // Define course data in an array with at least four detailed keys
         $courses = [
             [
                 "image" => "HTML&CSS.png",
