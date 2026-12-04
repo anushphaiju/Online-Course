@@ -28,46 +28,58 @@
     <section id="courses" class="section">
       <h2>Courses</h2>
       <div class="cards">
-        <article class="card">
-          <figure>
-            <img src="HTML&CSS.png" alt="HTML &amp; CSS">
-            <figcaption class="card-content">
-              <h3>HTML &amp; CSS</h3>
-              <p>Build and style web pages from scratch.</p>
-              <a href="#">View Course</a>
-            </figcaption>
-          </figure>
-        </article>
-        <article class="card">
-          <figure>
-            <img src="Java.png" alt="Java">
-            <figcaption class="card-content">
-              <h3>Java</h3>
-              <p>Learn object-oriented programming basics.</p>
-              <a href="#">View Course</a>
-            </figcaption>
-          </figure>
-        </article>
-        <article class="card">
-          <figure>
-           <img src="Python.png" alt="Python">
-            <figcaption class="card-content">
-              <h3>Python</h3>
-              <p>Learn python programming basics.</p>
-              <a href="#">View Course</a>
-            </figcaption>
-          </figure>
-        </article>
+        
+        <?php
+        // Define course data in an array with at least four detailed keys
+        $courses = [
+            [
+                "image" => "HTML&CSS.png",
+                "alt" => "Screenshot of an HTML and CSS code layout",
+                "title" => "HTML &amp; CSS",
+                "description" => "Build and style web pages from scratch.",
+                "category" => "Web Development"
+            ],
+            [
+                "image" => "Java.png",
+                "alt" => "Java logo and code editor interface",
+                "title" => "Java",
+                "description" => "Learn object-oriented programming basics.",
+                "category" => "Programming"
+            ],
+            [
+                "image" => "Python.png",
+                "alt" => "Python script running in a terminal",
+                "title" => "Python",
+                "description" => "Learn python programming basics.",
+                "category" => "Data & Automation"
+            ]
+        ];
+        foreach ($courses as $course) {
+            echo '
+            <article class="card">
+              <figure>
+                <img src="' . $course["image"] . '" alt="' . $course["alt"] . '">
+                <figcaption class="card-content">
+                  <span class="category">' . $course["category"] . '</span>
+                  <h3>' . $course["title"] . '</h3>
+                  <p>' . $course["description"] . '</p>
+                  <a href="#">View Course</a>
+                </figcaption>
+              </figure>
+            </article>';
+        }
+        ?>
 
       </div>
     </section>
+
     <section id="media" class="section light">
       <h2>Free Sample Lessons</h2>
       <div class="media-box">
         <article class="media-item">
           <figure>
             <video controls>
-              <source src="Top_Falls.3gpp" type="video/3gpp">
+              <source src="video.mp4" type="video/mp4">
               Your browser does not support the video tag.
             </video>
             <figcaption>
@@ -104,6 +116,5 @@
   <footer>
     <p>&copy; 2026 Online Course</p>
   </footer>
-
 </body>
 </html>
